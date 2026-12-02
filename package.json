@@ -1,0 +1,13 @@
+{
+  "name": "plateau",
+  "private": true,
+  "description": "Plateau, le hub production d'Ulyces : du devis signé au bilan de prod. Serveur Node sans dépendance, base SQLite, pages statiques.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/*.test.mjs\"",
+    "verifier": "node outils/verifier.mjs",
+    "ci": "npm run verifier && npm test",
+    "demo": "node outils/demo.mjs"
+  }
+}

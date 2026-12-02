@@ -1,0 +1,20 @@
+# Contrôles de chaque envoi et de chaque PR : syntaxe, fichiers JSON, aucune dépendance npm, tests (règles dures et
+# parcours complet d'une prod avec une fausse API Claude).
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run verifier
+      - run: npm test

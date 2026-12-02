@@ -1,0 +1,11 @@
+[
+  { "id": "luna", "nom": "Luna", "competences": ["direction de production"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Directrice de production." },
+  { "id": "servan", "nom": "Servan", "competences": ["écriture", "réalisation"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Écriture : reçoit le brief étendu, écrit les scripts et les découpages. Orthographe du prénom tirée de l’audio du brainstorm." },
+  { "id": "thibault", "nom": "Thibault", "competences": ["montage", "monteur"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Montage : reçoit le lien Frame.io et le découpage validé." },
+  { "id": "fred", "nom": "Fred", "competences": ["étalonnage", "étalonneur"], "lieux": ["Paris"], "interne": false, "email": "", "prix": "", "notes": "Étalonnage (proposé au module de post-prod)." },
+  { "id": "francois", "nom": "François", "competences": ["incarnant"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Incarnant." },
+  { "id": "adam", "nom": "Adam", "competences": ["incarnant"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Incarnant." },
+  { "id": "antoine", "nom": "Antoine", "competences": ["cadreur", "cadrage"], "lieux": ["Paris"], "interne": false, "email": "", "prix": "", "notes": "Cadreur à proposer en premier pour un tournage du type de celui fait avec Scarbovski (brainstorm). Nom de famille mal compris dans l’audio du brainstorm." },
+  { "id": "eva", "nom": "Eva", "competences": ["direction clientèle"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Direction clientèle : mails d’étape au client." },
+  { "id": "caro", "nom": "Caro", "competences": ["finances"], "lieux": ["Paris"], "interne": true, "email": "", "prix": "", "notes": "Validation des budgets de prod, avec la comptabilité." }
+]
