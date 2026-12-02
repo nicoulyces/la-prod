@@ -1,4 +1,4 @@
-// Lien avec le Hub brand content (même serveur) : Plateau lit, en lecture seule, les exports du Hub
+// Lien avec le Hub brand content (même serveur) : La Prod lit, en lecture seule, les exports du Hub
 // (HUB_EXPORT = dossier export/ du dépôt du Hub, monté en lecture seule) :
 //   - donnees/devis.json : devis du Drive relevés par la tâche `devis` du Hub, avec `signe` ;
 //   - recos_demandes.json : recos générées (lien Google Slides, marque, contenus proposés) ;

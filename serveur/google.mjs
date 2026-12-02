@@ -1,7 +1,7 @@
-// Connexion Google de chaque personne (« Brancher ma boîte » dans Plateau) : lecture du Drive (reco, devis) et de
+// Connexion Google de chaque personne (« Brancher ma boîte » dans La Prod) : lecture du Drive (reco, devis) et de
 // Gmail (échanges avec le client), et création de BROUILLONS dans la boîte de la personne.
 //
-// Règle du Hub, reprise telle quelle : aucun mail ne part seul. Plateau prépare les mails et les dépose en brouillon dans
+// Règle du Hub, reprise telle quelle : aucun mail ne part seul. La Prod prépare les mails et les dépose en brouillon dans
 // la boîte de la personne qui clique ; c'est elle qui appuie sur Envoyer dans Gmail. Seule exception : l'alerte de
 // validation adressée au(x) propriétaire(s) (PROPRIETAIRE), depuis leur propre boîte, destinataire fixé en code
 // (`alerterProprietaire`). Aucune autre fonction d'envoi n'existe (test/regles.test.mjs).
@@ -38,7 +38,7 @@ export function urlConnexion(email) {
   return 'https://accounts.google.com/o/oauth2/v2/auth?' + q;
 }
 
-// Retour de Google : le jeton est rangé sous l'adresse de la personne connectée à Plateau, et seulement si le compte
+// Retour de Google : le jeton est rangé sous l'adresse de la personne connectée à La Prod, et seulement si le compte
 // Google choisi est bien le sien
 export async function terminerConnexion(db, { code, state }, emailSession) {
   const [etat, sig] = String(state || '').split('.');
@@ -50,7 +50,7 @@ export async function terminerConnexion(db, { code, state }, emailSession) {
   const j = await r.json();
   if (!r.ok || !j.refresh_token) throw new ErreurGoogle('Google n’a pas donné d’accès durable (' + (j.error_description || j.error || r.status) + ')');
   const info = JSON.parse(Buffer.from(String(j.id_token || '').split('.')[1] || 'e30', 'base64url').toString());
-  if (String(info.email || '').toLowerCase() !== email) throw new ErreurGoogle(`Compte Google choisi (${info.email || '?'}) différent de votre adresse Plateau`);
+  if (String(info.email || '').toLowerCase() !== email) throw new ErreurGoogle(`Compte Google choisi (${info.email || '?'}) différent de votre adresse sur La Prod`);
   secrets.definirInterne(db, nomSecret(email), JSON.stringify({ refresh: j.refresh_token, portees: j.scope }), email);
 }
 
@@ -62,7 +62,7 @@ async function jeton(db, email) {
   const c = caches.get(email);
   if (c && c.fin > Date.now() + 60000) return c.acces;
   const brut = secrets.lire(db, nomSecret(email));
-  if (!brut) throw new ErreurGoogle('Boîte Google non branchée : « Brancher ma boîte » dans Plateau');
+  if (!brut) throw new ErreurGoogle('Boîte Google non branchée : « Brancher ma boîte » dans La Prod');
   const { refresh } = JSON.parse(brut);
   const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ refresh_token: refresh, client_id: process.env.GOOGLE_CLIENT_ID, client_secret: process.env.GOOGLE_CLIENT_SECRET, grant_type: 'refresh_token' }) });
@@ -143,6 +143,6 @@ export async function creerBrouillon(db, email, mail) {
 export async function alerterProprietaire(db, objet, texte) {
   const dest = proprietaires()[0];
   if (!dest || !connecte(db, dest)) return false;
-  await api(db, dest, 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ raw: mime({ a: dest, objet: '[Plateau] ' + objet, texte }) }) });
+  await api(db, dest, 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ raw: mime({ a: dest, objet: '[La Prod] ' + objet, texte }) }) });
   return true;
 }

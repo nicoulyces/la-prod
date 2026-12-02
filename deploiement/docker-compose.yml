@@ -1,8 +1,8 @@
-# Plateau sur le serveur Netcup d'Ulyces, à côté du Hub brand content : projet Compose à part entière.
+# La Prod sur le serveur Netcup d'Ulyces, à côté du Hub brand content : projet Compose à part entière.
 # Le service « connexion » (oauth2-proxy, connexion Google @ulyces.co) est le seul publié, sur production.carapacebleue.net ;
 # « app » ne l'est jamais directement. Il ne démarre qu'avec COMPOSE_PROFILES=acces dans .env, une fois les identifiants
 # Google posés.
-name: plateau-ulyces
+name: la-prod-ulyces
 
 x-journaux: &journaux
   driver: json-file
@@ -15,7 +15,7 @@ services:
     image: node:24-alpine
     logging: *journaux
     restart: unless-stopped
-    # Identifiant propre à Plateau (10101 est celui du Hub)
+    # Identifiant propre à La Prod (10101 est celui du Hub)
     user: "10102:10102"
     working_dir: /depot
     command: ["node", "serveur/server.mjs"]
@@ -33,7 +33,7 @@ services:
       TZ: Europe/Paris
     volumes:
       - ..:/depot:ro
-      - ${RACINE:-/opt/plateau-ulyces}/base:/donnees
+      - ${RACINE:-/opt/la-prod-ulyces}/base:/donnees
       - ${HUB_DEPOT:-/opt/brand-content-ulyces/depot}/export:/hub:ro
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/sante"]
@@ -58,7 +58,7 @@ services:
       OAUTH2_PROXY_REDIRECT_URL: https://${DOMAINE:-production.carapacebleue.net}/oauth2/callback
       OAUTH2_PROXY_WHITELIST_DOMAINS: ${DOMAINE:-production.carapacebleue.net}
       OAUTH2_PROXY_REVERSE_PROXY: "true"
-      OAUTH2_PROXY_COOKIE_NAME: _plateau
+      OAUTH2_PROXY_COOKIE_NAME: _laprod
       OAUTH2_PROXY_COOKIE_SECURE: "true"
       # Même réglage que le Hub : connexion gardée un an, droits revérifiés par app à chaque requête
       OAUTH2_PROXY_COOKIE_EXPIRE: 8760h
@@ -68,11 +68,11 @@ services:
       OAUTH2_PROXY_PASS_USER_HEADERS: "true"
     labels:
       traefik.enable: "true"
-      traefik.docker.network: plateau-ulyces_default
-      traefik.http.routers.plateau-ulyces.rule: Host(`${DOMAINE:-production.carapacebleue.net}`)
-      traefik.http.routers.plateau-ulyces.entrypoints: websecure
-      traefik.http.routers.plateau-ulyces.tls.certresolver: letsencrypt
-      traefik.http.routers.plateau-ulyces.middlewares: plateau-ulyces-entetes
-      traefik.http.middlewares.plateau-ulyces-entetes.headers.customresponseheaders.X-Robots-Tag: "noindex, nofollow, noarchive, nosnippet"
-      traefik.http.middlewares.plateau-ulyces-entetes.headers.stsSeconds: "31536000"
-      traefik.http.services.plateau-ulyces.loadbalancer.server.port: "4180"
+      traefik.docker.network: la-prod-ulyces_default
+      traefik.http.routers.la-prod-ulyces.rule: Host(`${DOMAINE:-production.carapacebleue.net}`)
+      traefik.http.routers.la-prod-ulyces.entrypoints: websecure
+      traefik.http.routers.la-prod-ulyces.tls.certresolver: letsencrypt
+      traefik.http.routers.la-prod-ulyces.middlewares: la-prod-ulyces-entetes
+      traefik.http.middlewares.la-prod-ulyces-entetes.headers.customresponseheaders.X-Robots-Tag: "noindex, nofollow, noarchive, nosnippet"
+      traefik.http.middlewares.la-prod-ulyces-entetes.headers.stsSeconds: "31536000"
+      traefik.http.services.la-prod-ulyces.loadbalancer.server.port: "4180"

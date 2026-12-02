@@ -4,7 +4,7 @@
 import { ouvresEntre } from './planning.mjs';
 
 export const ETAPES = [
-  { id: 'brief', titre: 'Brief', detail: 'Rédigé par Plateau, en validation par la direction' },
+  { id: 'brief', titre: 'Brief', detail: 'Rédigé par La Prod, en validation par la direction' },
   { id: 'lancement', titre: 'Lancement', detail: 'Modules de production, équipe, matériel, rétroplanning' },
   { id: 'preparation', titre: 'Préparation', detail: 'Écriture, sollicitations, réservations, budget' },
   { id: 'tournage', titre: 'Tournage', detail: 'Kickoff, précap, tournage' },

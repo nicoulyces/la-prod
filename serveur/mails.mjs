@@ -1,6 +1,6 @@
-// Mails préparés par Plateau (boîte d'envoi). Chaque mail est une fiche `envois` : destinataires, objet, texte. La
+// Mails préparés par La Prod (boîte d'envoi). Chaque mail est une fiche `envois` : destinataires, objet, texte. La
 // personne qui clique « Créer le brouillon » le retrouve dans les brouillons de SA boîte Gmail et l'envoie elle-même
-// (ou « Ouvrir dans ma messagerie » sans connexion Google). Plateau n'envoie jamais un mail tout seul.
+// (ou « Ouvrir dans ma messagerie » sans connexion Google). La Prod n'envoie jamais un mail tout seul.
 import * as base from './base.mjs';
 
 const signature = (p) => `\n\n${p?.nom || ''}`.trimEnd();
@@ -31,23 +31,23 @@ export function location(prod, module, prestataire, manquant, auteur) {
   };
 }
 export function relanceBrief(prod, auteur) {
-  return { objet: `Brief à valider : ${prod.titre}`, texte: `Le brief de « ${prod.titre} » (${prod.client}) attend ta validation sur Plateau pour que la prod démarre : https://${process.env.DOMAINE || 'production.carapacebleue.net'}/#/prod/${prod.id}/brief\nDate de rendu : ${prod.dates?.rendu || 'inconnue'} · début idéal : ${prod.dates?.debut_ideal || 'inconnu'}.${signature(auteur)}` };
+  return { objet: `Brief à valider : ${prod.titre}`, texte: `Le brief de « ${prod.titre} » (${prod.client}) attend ta validation sur La Prod pour que la prod démarre : https://${process.env.DOMAINE || 'production.carapacebleue.net'}/#/prod/${prod.id}/brief\nDate de rendu : ${prod.dates?.rendu || 'inconnue'} · début idéal : ${prod.dates?.debut_ideal || 'inconnu'}.${signature(auteur)}` };
 }
 export function briefEquipe(prod, membre, auteur) {
   const jalons = (prod.planning || []).filter((j) => !j.fait).slice(0, 12).map((j) => `- ${j.date}${j.fin ? ' → ' + j.fin : ''} : ${j.titre}`).join('\n');
   return {
     objet: `Lancement : ${prod.titre} (${prod.client})`,
-    texte: `Bonjour ${String(membre.nom || '').split(' ')[0]},\n\nLa prod « ${prod.titre} » pour ${prod.client} est lancée. Ton rôle : ${membre.role}.\n\n${prod.brief?.resume || ''}\n\nRétroplanning :\n${jalons || '(à venir)'}\n\nLe détail est sur Plateau.${signature(auteur)}`,
+    texte: `Bonjour ${String(membre.nom || '').split(' ')[0]},\n\nLa prod « ${prod.titre} » pour ${prod.client} est lancée. Ton rôle : ${membre.role}.\n\n${prod.brief?.resume || ''}\n\nRétroplanning :\n${jalons || '(à venir)'}\n\nLe détail est sur La Prod.${signature(auteur)}`,
   };
 }
 export function briefEcriture(prod, texte, auteur) {
-  return { objet: `Brief écriture : ${prod.titre}`, texte: `${texte}\n\nLes repérages et les sources sont sur Plateau : tu peux en demander d’autres.${signature(auteur)}` };
+  return { objet: `Brief écriture : ${prod.titre}`, texte: `${texte}\n\nLes repérages et les sources sont sur La Prod : tu peux en demander d’autres.${signature(auteur)}` };
 }
 export function validationBudget(prod, total, auteur) {
   const lignes = (prod.budget?.lignes || []).map((l) => `- ${l.poste} : ${Number(l.prevu || 0).toLocaleString('fr-FR')} €`).join('\n');
   return {
     objet: `Budget prévisionnel à valider : ${prod.titre}`,
-    texte: `Bonjour,\n\nBudget prévisionnel de « ${prod.titre} » (${prod.client}) : ${Math.round(total).toLocaleString('fr-FR')} € HT${prod.budget?.disponible ? ' pour ' + Number(prod.budget.disponible).toLocaleString('fr-FR') + ' € disponibles' : ''}.\n\n${lignes}\n\nC’est OK pour vous ? La validation se fait aussi en un clic sur Plateau.${signature(auteur)}`,
+    texte: `Bonjour,\n\nBudget prévisionnel de « ${prod.titre} » (${prod.client}) : ${Math.round(total).toLocaleString('fr-FR')} € HT${prod.budget?.disponible ? ' pour ' + Number(prod.budget.disponible).toLocaleString('fr-FR') + ' € disponibles' : ''}.\n\n${lignes}\n\nC’est OK pour vous ? La validation se fait aussi en un clic sur La Prod.${signature(auteur)}`,
   };
 }
 export function invitationReunion(prod, type, quand, auteur) {

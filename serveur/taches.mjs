@@ -11,7 +11,7 @@ import * as google from './google.mjs';
 import * as flux from './flux.mjs';
 import { chargerSources } from './sources.mjs';
 
-const SYSTEME = () => ({ email: acces.proprietaires()[0] || 'plateau', nom: 'Plateau', role: 'direction', proprietaire: true });
+const SYSTEME = () => ({ email: acces.proprietaires()[0] || 'la-prod', nom: 'La Prod', role: 'direction', proprietaire: true });
 
 // Devis signés sans prod. Le premier passage (réglage absent) ne crée rien : il note les devis déjà signés pour ne pas
 // ouvrir d'un coup une prod par devis de l'historique.
@@ -19,7 +19,7 @@ export async function devisSignes(db, { journal = console } = {}) {
   const vus = base.reglage(db, 'devis_vus');
   const signes = hub.devisSignes();
   if (!vus) {
-    base.ecrire(db, 'reglages', 'devis_vus', { numeros: signes.map((d) => String(d.numero || d.id)), depuis: new Date().toISOString() }, 'plateau', 'devis déjà signés notés');
+    base.ecrire(db, 'reglages', 'devis_vus', { numeros: signes.map((d) => String(d.numero || d.id)), depuis: new Date().toISOString() }, 'la-prod', 'devis déjà signés notés');
     return { crees: [] };
   }
   const deja = new Set([...(vus.numeros || []), ...base.lireTout(db, 'prods').map((p) => p.devis?.numero).filter(Boolean)]);
@@ -29,14 +29,14 @@ export async function devisSignes(db, { journal = console } = {}) {
     if (deja.has(n)) continue;
     const fiche = hub.prodDepuisDevis(d);
     const p = prods.creer(db, SYSTEME(), { titre: fiche.titre, client: fiche.client, agence: fiche.agence, origine: 'devis', devis: fiche.devis, reco: fiche.reco });
-    base.modifier(db, 'reglages', 'devis_vus', (v) => ({ ...v, numeros: [...(v.numeros || []), n] }), 'plateau', 'devis vu', n);
+    base.modifier(db, 'reglages', 'devis_vus', (v) => ({ ...v, numeros: [...(v.numeros || []), n] }), 'la-prod', 'devis vu', n);
     crees.push(p.id);
     journal.log(`Devis ${n} signé : prod « ${p.titre} » ouverte`);
     const cle = secrets.lire(db, 'ANTHROPIC_API_KEY');
     if (cle) {
       try {
         await prods.redigerBrief(db, SYSTEME(), p.id, { cle, charger: (x) => chargerSources(db, x, { email: SYSTEME().email, cleFathom: secrets.lire(db, 'FATHOM_API_KEY') }) });
-        await google.alerterProprietaire(db, `Brief à valider : ${p.titre}`, `Le devis ${n} de « ${p.titre} » (${p.client}) est signé. Lia a rédigé le brief : il attend ta validation sur Plateau.`).catch(() => false);
+        await google.alerterProprietaire(db, `Brief à valider : ${p.titre}`, `Le devis ${n} de « ${p.titre} » (${p.client}) est signé. Lia a rédigé le brief : il attend ta validation sur La Prod.`).catch(() => false);
       } catch (e) { journal.error(`Brief de « ${p.titre} » : ${e.message}`); }
     }
   }
@@ -50,7 +50,7 @@ export async function alerteDuMatin(db) {
     for (const t of flux.aFaire(prod).filter((x) => x.qui === 'direction')) lignes.push(`- ${prod.titre} : ${t.texte}`);
   }
   if (!lignes.length) return false;
-  return google.alerterProprietaire(db, `${lignes.length} validation(s) en attente`, `Bonjour ${p.nom === 'Plateau' ? '' : p.nom},\n\nCe qui attend la direction sur Plateau :\n\n${lignes.join('\n')}`).catch(() => false);
+  return google.alerterProprietaire(db, `${lignes.length} validation(s) en attente`, `Bonjour ${p.nom === 'La Prod' ? '' : p.nom},\n\nCe qui attend la direction sur La Prod :\n\n${lignes.join('\n')}`).catch(() => false);
 }
 
 export function demarrer(db) {

@@ -1,4 +1,4 @@
-// Serveur de Plateau : pages, API, tâches. Il tourne derrière oauth2-proxy (connexion Google), qui transmet l'adresse de
+// Serveur de La Prod : pages, API, tâches. Il tourne derrière oauth2-proxy (connexion Google), qui transmet l'adresse de
 // la personne (X-Forwarded-Email) ; le rôle vient du réglage d'accès (acces.mjs). Node 24, aucune dépendance npm.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -29,12 +29,12 @@ const DOMAINES = (process.env.DOMAINES_AUTORISES || 'ulyces.co').split(',').map(
 export function ouvrirBase(fichier) {
   const db = base.ouvrir(fichier);
   if (!base.reglage(db, 'demarrage')) {
-    for (const m of MODELES_DEPART) base.ecrire(db, 'modeles', m.id, m, 'plateau', 'modèle de départ');
+    for (const m of MODELES_DEPART) base.ecrire(db, 'modeles', m.id, m, 'la-prod', 'modèle de départ');
     try {
       const annuaire = JSON.parse(fs.readFileSync(path.join(DEPOT, 'data', 'annuaire-depart.json'), 'utf8'));
-      for (const a of annuaire) base.ecrire(db, 'annuaire', a.id, a, 'plateau', 'annuaire de départ');
+      for (const a of annuaire) base.ecrire(db, 'annuaire', a.id, a, 'la-prod', 'annuaire de départ');
     } catch {}
-    base.ecrire(db, 'reglages', 'demarrage', { le: new Date().toISOString() }, 'plateau', 'premier démarrage');
+    base.ecrire(db, 'reglages', 'demarrage', { le: new Date().toISOString() }, 'la-prod', 'premier démarrage');
   }
   return db;
 }
@@ -74,7 +74,7 @@ function fichierStatique(res, chemin) {
 // ---------- Contexte des actions qui appellent Lia, Google ou Fathom ----------
 const ctxIA = (db) => ({ cle: secrets.lire(db, 'ANTHROPIC_API_KEY') });
 const alerter = (db) => (objet, texte) => google.alerterProprietaire(db, objet, texte);
-const lienPlateau = (chemin) => `https://${process.env.DOMAINE || 'production.carapacebleue.net'}${chemin}`;
+const lienLaProd = (chemin) => `https://${process.env.DOMAINE || 'production.carapacebleue.net'}${chemin}`;
 
 // Actions POST /api/prods/:id/:action
 const ACTIONS = {
@@ -296,7 +296,7 @@ export function creerServeur(db) {
 
 if (process.argv[1] === import.meta.filename) {
   const db = ouvrirBase(process.env.BASE || '/donnees/base.sqlite');
-  creerServeur(db).listen(PORT, () => console.log(`Plateau sur le port ${PORT}`));
+  creerServeur(db).listen(PORT, () => console.log(`La Prod sur le port ${PORT}`));
   if (process.env.TACHES !== '0') taches.demarrer(db);
 }
-export { lienPlateau };
+export { lienLaProd };

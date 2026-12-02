@@ -1,4 +1,4 @@
-// Règles dures de Plateau : écriture en aveugle, brief verrouillé pour la production, aucun envoi de mail hors alerte au
+// Règles dures de La Prod : écriture en aveugle, brief verrouillé pour la production, aucun envoi de mail hors alerte au
 // propriétaire, rétroplanning, déroulé.
 import test from 'node:test';
 import assert from 'node:assert/strict';

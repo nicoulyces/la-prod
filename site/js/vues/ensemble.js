@@ -23,7 +23,7 @@ export default async function (vue, _, etat) {
       tuile(d.conflits.length, 'conflits de planning', d.conflits.length ? 'mal' : '')),
     d.devis_sans_prod.length ? h('div.carte', { style: { marginTop: '14px', borderColor: 'var(--accent)' } },
       h('h2', {}, 'Devis signés sans prod'),
-      h('p.doux', {}, 'Relevés par le Hub. Plateau ouvre la prod automatiquement pour chaque nouveau devis signé ; ceux-ci étaient signés avant sa mise en route.'),
+      h('p.doux', {}, 'Relevés par le Hub. La Prod ouvre la prod automatiquement pour chaque nouveau devis signé ; ceux-ci étaient signés avant sa mise en route.'),
       h('table.tableau', {}, h('tbody', {}, d.devis_sans_prod.map((x) => h('tr', {},
         h('td', {}, h('b', {}, x.operation || '—'), h('br'), h('small', {}, x.annonceur || '')),
         h('td', {}, 'Devis ', x.numero, h('br'), h('small', {}, date(x.date))),

@@ -1,11 +1,11 @@
-// IA de Plateau (« Lia ») : API Messages d'Anthropic, appelée en HTTP direct (le serveur n'a aucune dépendance npm,
+// IA de La Prod (« Lia ») : API Messages d'Anthropic, appelée en HTTP direct (le serveur n'a aucune dépendance npm,
 // comme le Hub). Chaque usage a sa consigne et un schéma JSON : la réponse est contrainte au schéma (structured outputs),
 // donc lisible en code sans deviner.
 //
 // Règles (Hub, reprises ici) :
 //   - jamais « à vérifier », « à confirmer »… : l'IA tranche avec ses sources ou écrit « inconnu » ;
 //   - jamais rien d'inventé (nom, prix, date, adresse) : un repérage, un prestataire ou un prix vient avec sa source ;
-//   - l'IA ne fait que proposer : tout passe par une validation humaine dans Plateau, et elle n'envoie aucun mail.
+//   - l'IA ne fait que proposer : tout passe par une validation humaine dans La Prod, et elle n'envoie aucun mail.
 import https from 'node:https';
 import http from 'node:http';
 

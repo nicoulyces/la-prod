@@ -1,4 +1,4 @@
-// Rétroplanning et calendrier de production, en code : à partir de la date de rendu et des délais des modules, Plateau
+// Rétroplanning et calendrier de production, en code : à partir de la date de rendu et des délais des modules, La Prod
 // propose la date idéale de début et le chemin de fer complet (jalons datés, qui fait quoi). La production le modifie
 // ensuite à la main ; une modification n'est jamais écrasée par un nouveau calcul (`fusionnerPlanning`).
 // Jours ouvrés : du lundi au vendredi, hors jours fériés français.

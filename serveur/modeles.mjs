@@ -1,6 +1,6 @@
 // Modèles de modules de production (« templates ») : pour chaque type de contenu déjà connu, ce qu'il faut en tournage,
 // en matériel, en équipe et en délais. Quand le brief arrive, chaque contenu retenu par le client ouvre un module
-// pré-rempli avec le modèle de son type ; un type nouveau ouvre un module vide que Plateau remplit comme il peut, et la
+// pré-rempli avec le modèle de son type ; un type nouveau ouvre un module vide que La Prod remplit comme il peut, et la
 // production l'enregistre comme nouveau modèle (Modèles, ou « Enregistrer comme modèle » dans le module).
 // Ces modèles de départ sont écrits dans la base au premier démarrage ; ensuite, c'est la base qui fait foi.
 

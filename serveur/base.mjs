@@ -1,4 +1,4 @@
-// Base SQLite de Plateau : des fiches JSON rangées par collection (prods, annuaire, prestataires, matériel, modèles…),
+// Base SQLite de La Prod : des fiches JSON rangées par collection (prods, annuaire, prestataires, matériel, modèles…),
 // un journal de chaque écriture (qui, quand, quoi) et les clés chiffrées (secrets.mjs). Même principe que le Hub : une
 // fiche = un document JSON, écrit en entier ou fusionné, jamais supprimé sans trace.
 import fs from 'node:fs';

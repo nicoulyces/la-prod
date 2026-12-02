@@ -1,4 +1,4 @@
-// Rôles et droits de Plateau. Chaque personne a un rôle (réglage `acces`, Back-office → Accès) ; tout est vérifié ici,
+// Rôles et droits de La Prod. Chaque personne a un rôle (réglage `acces`, Back-office → Accès) ; tout est vérifié ici,
 // côté serveur : une prod est envoyée au navigateur déjà filtrée pour le rôle (`vuePour`), et chaque action passe par
 // `peut`.
 //

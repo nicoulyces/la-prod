@@ -21,7 +21,7 @@ function exiger(p, action) { if (!acces.peut(p, action)) throw new Refus('Action
 // ---------- Notifications ----------
 export function notifier(db, { role = null, email = null, prod = null, texte, onglet = '' }) {
   const id = base.nouvelId('n');
-  base.ecrire(db, 'notifications', id, { role, email, prod: prod?.id || null, prod_titre: prod?.titre || '', texte, onglet, le: maintenant(), lue_par: [] }, 'plateau', 'notification');
+  base.ecrire(db, 'notifications', id, { role, email, prod: prod?.id || null, prod_titre: prod?.titre || '', texte, onglet, le: maintenant(), lue_par: [] }, 'la-prod', 'notification');
 }
 export function notificationsPour(db, p) {
   return base.lireTout(db, 'notifications')
@@ -620,7 +620,7 @@ export async function validerDecoupage(db, p, id, { niveau, statut, commentaire 
     if (niveau === 'direction' && statut === 'valide') { x.postprod.decoupage_final = true; cocher(x, 'decoupage'); }
     return x;
   }, p.email, `découpage ${statut} (${niveau})`);
-  if (niveau !== 'direction' && statut === 'valide') await alerter(`Découpage à valider : ${r.titre}`, `Le découpage de « ${r.titre} » attend ta validation sur Plateau : ${lien(r.id, 'postprod')}`).catch(() => false);
+  if (niveau !== 'direction' && statut === 'valide') await alerter(`Découpage à valider : ${r.titre}`, `Le découpage de « ${r.titre} » attend ta validation sur La Prod : ${lien(r.id, 'postprod')}`).catch(() => false);
   if (niveau === 'direction' && statut === 'valide') {
     const m = mails.envoiMontage(r, p);
     const a = (r.equipe || []).filter((e) => /mont|post/i.test(e.role) && e.email).map((e) => e.email);
@@ -634,7 +634,7 @@ export async function v1Consolidee(db, p, id, { lien, alerter }) {
   exiger(p, 'module.valider');
   const r = base.modifier(db, 'prods', id, (x) => { x.postprod = { ...(x.postprod || {}), v1_lien: lien || x.postprod?.v1_lien, v1_consolidee_le: maintenant() }; cocher(x, 'v1-consolidee'); return x; }, p.email, 'V1 consolidée');
   notifier(db, { role: 'direction', prod: r, texte: `V1 consolidée de « ${r.titre} » : à regarder sur Frame.io.`, onglet: 'postprod' });
-  await alerter(`V1 consolidée : ${r.titre}`, `La V1 consolidée de « ${r.titre} » est prête : ${r.postprod.v1_lien || '(lien Frame.io sur Plateau)'}\n\n${lien(r.id, 'postprod')}`).catch(() => false);
+  await alerter(`V1 consolidée : ${r.titre}`, `La V1 consolidée de « ${r.titre} » est prête : ${r.postprod.v1_lien || '(lien Frame.io sur La Prod)'}\n\n${lien(r.id, 'postprod')}`).catch(() => false);
   return r;
 }
 export function v1Validee(db, p, id) {

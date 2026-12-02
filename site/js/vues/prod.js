@@ -125,7 +125,7 @@ function modules(ctx) {
   const p = d.prod;
   if (p.brief?.statut !== 'valide') return h('div.vide', {}, 'Les modules s’ouvrent quand la direction a validé le brief.');
   return h('div.pile', {},
-    h('p.doux', {}, 'Un module par contenu, pré-rempli par le modèle de son type. Validez chaque module : Plateau constitue l’équipe, prépare les sollicitations et la location du matériel manquant, et recalcule le rétroplanning.'),
+    h('p.doux', {}, 'Un module par contenu, pré-rempli par le modèle de son type. Validez chaque module : La Prod constitue l’équipe, prépare les sollicitations et la location du matériel manquant, et recalcule le rétroplanning.'),
     ...(p.modules || []).map((m) => carteModule(ctx, m)),
     (p.modules || []).length && p.modules.every((m) => m.statut === 'valide')
       ? h('div.carte', {}, h('h2', {}, 'Tous les modules sont validés'), h('div.ligne', {},
@@ -204,7 +204,7 @@ function equipe(ctx) {
       h('tbody', {}, p.equipe.map((e) => h('tr', {}, h('td', {}, e.nom), h('td', {}, e.role), h('td', {}, (p.modules || []).find((m) => m.id === e.module)?.nom || ''), h('td', {}, e.interne ? 'oui' : 'non'), h('td', {}, e.email || h('span.doux', {}, 'adresse absente de l’annuaire'))))))
       : h('p.doux', {}, 'L’équipe se constitue en validant les modules.')),
     h('div.carte', {}, h('h2', {}, 'Sollicitations'),
-      h('p.doux', {}, 'Qui a répondu, qui ne répond pas depuis combien de jours, qui demande plus. Plateau prépare chaque mail ; vous l’envoyez depuis votre boîte puis vous notez la réponse.'),
+      h('p.doux', {}, 'Qui a répondu, qui ne répond pas depuis combien de jours, qui demande plus. La Prod prépare chaque mail ; vous l’envoyez depuis votre boîte puis vous notez la réponse.'),
       d.sollicitations.length ? h('div.defile', {}, h('table.tableau', {}, h('thead', {}, h('tr', {}, ['Qui', 'Rôle', 'Statut', 'Prix', 'Réponse', ''].map((t) => h('th', {}, t)))),
         h('tbody', {}, d.sollicitations.map((s) => {
           const r = { reponse: s.reponse || '', montant: s.montant || '' };
@@ -474,7 +474,7 @@ function clientele(ctx) {
   const { d, faire, moi } = ctx;
   const p = d.prod;
   return h('div.pile', {},
-    h('p.doux', {}, 'Trois mails d’étape au client. Plateau rappelle le moment venu et Lia prépare un premier jet, à partir des faits donnés par la production, qui varie d’un mail à l’autre. La direction clientèle relit, corrige et envoie (direction en copie).'),
+    h('p.doux', {}, 'Trois mails d’étape au client. La Prod rappelle le moment venu et Lia prépare un premier jet, à partir des faits donnés par la production, qui varie d’un mail à l’autre. La direction clientèle relit, corrige et envoie (direction en copie).'),
     h('div.carte', {}, h('h3', {}, 'Contact client'), h('p', {}, [p.contact_client?.nom, p.contact_client?.role, p.contact_client?.email].filter(Boolean).join(' · ') || 'inconnu')),
     ...(p.clientele?.mails || []).map((m) => {
       const f = { faits: '' };
@@ -527,7 +527,7 @@ function bilan(ctx) {
 // ---------- Mails et journal ----------
 function mailsVue(ctx) {
   const l = ctx.d.envois.slice().sort((a, b) => String(b.prepare_le).localeCompare(String(a.prepare_le)));
-  return h('div.pile', {}, h('p.doux', {}, 'Tous les mails préparés pour cette prod. Plateau n’envoie rien : « Créer le brouillon » le dépose dans votre boîte Gmail, vous l’envoyez vous-même.'),
+  return h('div.pile', {}, h('p.doux', {}, 'Tous les mails préparés pour cette prod. La Prod n’envoie rien : « Créer le brouillon » le dépose dans votre boîte Gmail, vous l’envoyez vous-même.'),
     l.length ? l.map((m) => carteMail(m, { surChange: () => ctx.recharger() })) : h('div.vide', {}, 'Aucun mail préparé.'));
 }
 function journal({ d }) {

@@ -1,11 +1,11 @@
-# Plateau : instructions pour Claude
+# La Prod : instructions pour Claude
 
-Plateau est le hub production d'Ulyces, frère du Hub brand content (`Ulyces-IT/brand-content-ulyces`), dont il reprend
+La Prod est le hub production d'Ulyces, frère du Hub brand content (`Ulyces-IT/brand-content-ulyces`), dont il reprend
 la stack, la charte et les règles. Le cahier des charges est dans `docs/cahier-des-charges.md`.
 
 ## 1. Règles dures (testées dans `test/regles.test.mjs`)
 
-1. **Aucun envoi de mail par Plateau ni par l'IA.** Plateau prépare les mails (fiches `envois`) ; la personne crée le
+1. **Aucun envoi de mail par La Prod ni par l'IA.** La Prod prépare les mails (fiches `envois`) ; la personne crée le
    brouillon dans SA boîte Gmail et l'envoie elle-même. Seule exception : l'alerte au propriétaire (`PROPRIETAIRE`),
    envoyée depuis sa boîte vers sa boîte (`alerterProprietaire`, `serveur/google.mjs`). Aucune autre fonction d'envoi.
 2. **Brief verrouillé** : tant que la direction n'a pas validé le brief, les autres rôles voient la prod, la date de rendu
@@ -22,7 +22,7 @@ la stack, la charte et les règles. Le cahier des charges est dans `docs/cahier-
 
 - Toute modification passe par une branche et une pull request, CI verte (`npm run ci`).
 - Aucune dépendance npm (`outils/verifier.mjs` le refuse). L'API Claude est appelée en HTTP direct (`serveur/ia.mjs`).
-- Un secret ne passe jamais par la conversation : les clés se saisissent dans le Back-office de Plateau, les identifiants
+- Un secret ne passe jamais par la conversation : les clés se saisissent dans le Back-office de La Prod, les identifiants
   Google dans le `.env` du serveur, tapés par la personne.
 - Les mêmes règles de cloisonnement que les autres projets Claude d'Ulyces s'appliquent (pas de sous-agent, de tâche
   planifiée ni de tâche en arrière-plan sans l'accord explicite de Nicolas).

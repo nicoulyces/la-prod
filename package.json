@@ -1,7 +1,7 @@
 {
-  "name": "plateau",
+  "name": "la-prod",
   "private": true,
-  "description": "Plateau, le hub production d'Ulyces : du devis signé au bilan de prod. Serveur Node sans dépendance, base SQLite, pages statiques.",
+  "description": "La Prod, le hub production d'Ulyces : du devis signé au bilan de prod. Serveur Node sans dépendance, base SQLite, pages statiques.",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {

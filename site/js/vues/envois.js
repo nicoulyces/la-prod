@@ -1,4 +1,4 @@
-// Mails préparés : tout ce que Plateau a rédigé pour moi (sollicitations, relances, invitations, mails client…). Rien ne
+// Mails préparés : tout ce que La Prod a rédigé pour moi (sollicitations, relances, invitations, mails client…). Rien ne
 // part tout seul : je relis, je crée le brouillon dans ma boîte, je l'envoie, je le marque envoyé.
 import { h, api } from '../outils.js';
 import { carteMail } from '../mail.js';
@@ -15,6 +15,6 @@ export default async function (vue) {
     const b = h('button.petit', { class: f === filtre ? 'principal' : '', onclick: () => { filtre = f; [...boutons.children].forEach((y) => y.classList.remove('principal')); b.classList.add('principal'); dessiner(); } }, t);
     return b;
   }));
-  vue.replaceChildren(h('div.entete', {}, h('div', {}, h('h1', {}, 'Mails préparés'), h('p.doux', {}, 'Plateau prépare, vous relisez et vous envoyez depuis votre boîte. Aucun mail ne part tout seul.'))), boutons, h('div', { style: { marginTop: '12px' } }, zone));
+  vue.replaceChildren(h('div.entete', {}, h('div', {}, h('h1', {}, 'Mails préparés'), h('p.doux', {}, 'La Prod prépare, vous relisez et vous envoyez depuis votre boîte. Aucun mail ne part tout seul.'))), boutons, h('div', { style: { marginTop: '12px' } }, zone));
   dessiner();
 }

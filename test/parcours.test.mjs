@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'plateau-'));
+const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'la-prod-'));
 const hubExport = path.join(dossier, 'hub');
 fs.mkdirSync(path.join(hubExport, 'donnees'), { recursive: true });
 fs.writeFileSync(path.join(hubExport, 'donnees', 'devis.json'), JSON.stringify([{ id: '1075', numero: '1075', operation: 'Violent Night 2', fichier: 'Devis_001075_ULYCES_UNIVERSAL.pdf', montant_ht: 18000, signe: true, date: '2026-11-19' }]));
@@ -144,7 +144,7 @@ test('parcours complet d’une prod', async () => {
   d = await appel(LUNA, `/prods/${id}/bilan`, {});
   assert.equal(d.etape, 'termine');
 
-  // Mails : tous préparés, aucun envoyé par Plateau
+  // Mails : tous préparés, aucun envoyé par La Prod
   const envois = await appel(LUNA, '/envois');
   assert.ok(envois._corps.length >= 5);
   assert.ok(envois._corps.every((x) => ['prepare'].includes(x.statut)));

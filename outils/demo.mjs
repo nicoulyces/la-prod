@@ -1,11 +1,11 @@
-// Démo locale de Plateau, sans clé ni connexion : une fausse API Claude (test/faux-ia.mjs) et trois prods à des étapes
+// Démo locale de La Prod, sans clé ni connexion : une fausse API Claude (test/faux-ia.mjs) et trois prods à des étapes
 // différentes. Ouvrir http://localhost:8080 ; changer de personne avec ?en=production, ?en=ecriture… n'est pas prévu :
-// lancer avec EMAIL_DEV=luna.demo@ulyces.co pour voir Plateau comme la production.
+// lancer avec EMAIL_DEV=luna.demo@ulyces.co pour voir La Prod comme la production.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'plateau-demo-'));
+const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'la-prod-demo-'));
 const hub = path.join(dossier, 'hub');
 fs.mkdirSync(path.join(hub, 'donnees'), { recursive: true });
 fs.writeFileSync(path.join(hub, 'donnees', 'devis.json'), JSON.stringify([
@@ -63,4 +63,4 @@ await appel(DIR, `/prods/${p2.id}/brief`, { rendu: '2027-02-12' });
 // Prod 3 : brief à rédiger
 await appel(DIR, '/prods', { titre: 'Capsule marque blanche', client: 'Marque Z', rendu: '2027-03-06' });
 
-console.log(`Démo de Plateau sur http://localhost:${port} (connecté en ${process.env.EMAIL_DEV})`);
+console.log(`Démo de La Prod sur http://localhost:${port} (connecté en ${process.env.EMAIL_DEV})`);

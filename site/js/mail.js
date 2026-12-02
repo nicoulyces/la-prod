@@ -1,5 +1,5 @@
-// Carte d'un mail préparé par Plateau : relire, corriger, puis le mettre en brouillon dans SA boîte Gmail (ou l'ouvrir
-// dans sa messagerie). Plateau n'envoie jamais rien : on envoie soi-même, puis on clique « Marquer envoyé ».
+// Carte d'un mail préparé par La Prod : relire, corriger, puis le mettre en brouillon dans SA boîte Gmail (ou l'ouvrir
+// dans sa messagerie). La Prod n'envoie jamais rien : on envoie soi-même, puis on clique « Marquer envoyé ».
 import { h, api, action, toast, dateHeure, pastille } from './outils.js';
 import { etat } from './app.js';
 
